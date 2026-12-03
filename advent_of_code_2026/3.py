@@ -34,7 +34,7 @@ with open('3.txt', 'r') as f:
             if layout[i][j] == TREE:
                 for upper_corner_y, upper_corner_x in trees_in_layout:
                     # We treat tree at (upper_corner_y, upper_corner_x) as an upper corner
-                    # So let's treat current (i, j) as the possible left corner of a rotated square, its j < n
+                    # Let's treat current (i, j) as the possible left corner of a rotated square, its j < upper_corner_x
                     if j >= upper_corner_x:
                         continue
                     # Count the distance between trees
@@ -47,7 +47,7 @@ with open('3.txt', 'r') as f:
                     if layout[right_corner_y][right_corner_x] != TREE:
                         continue
                     # But if it is indeed a tree, we need to check the lower corner to also be a tree
-                    # Count the distances from the right corner
+                    # Calculate the distances from the right corner
                     if right_corner_y + vertical_dist >= layout_height or right_corner_x - horizontal_dist < 0:
                         continue
 
