@@ -35,5 +35,5 @@ with open('2.txt', 'r') as f:
         char_count = program.count(char)
         new_program += char * char_count
 
-    print("Part 1:", send_robot(program))
-    print("Part 2:", send_robot(new_program))
+    print('Part 1:', send_robot(program))
+    print('Part 2:', send_robot(new_program))

@@ -18,8 +18,8 @@ with open('1.txt', 'r') as f:
 
     # Part 1: Find the 3 most popular items
     ids_most = list(int(i) for i in sorted_ids.keys())[:3]
-    print("Part 1:", math.prod(ids_most))
+    print('Part 1:', math.prod(ids_most))
 
     # Part 2: Find the 3 least popular items
     ids_least = list(int(i) for i in sorted_ids.keys())[-3:]
-    print("Part 2:", math.prod(ids_least))
+    print('Part 2:', math.prod(ids_least))
