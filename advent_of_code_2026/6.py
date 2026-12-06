@@ -2,6 +2,8 @@
 # https://www.reddit.com/r/adventofcode/s/hFswPFD6oS
 # The code is written by me, I only took the distance idea
 
+# Part 2: still having the same reddit idea of getting shortest distances between 1 and 2026, 2 and 2026, and 3 and 2026
+
 # And it's a tree! I love trees (not)
 def find_diagonal(corner):
     queue = [[corner]]  # Randomly first angle
@@ -21,6 +23,30 @@ def find_diagonal(corner):
             visited.add(l_id)
 
     return diag
+
+
+def find_distance(light_id):
+    queue = [[light_id]]
+    visited = {light_id}
+    min_distance = 1_000_000
+
+    while queue:
+        connections = queue.pop(0)
+        last_light = connections[-1]
+
+        if len(connections) - 1 >= min_distance:
+            break
+
+        for l_id in updated_lights[last_light]:
+            if l_id == 2026:
+                min_distance = min(min_distance, len(connections) - 1)
+
+            if l_id not in visited:
+                queue.append(connections + [l_id])
+
+            visited.add(l_id)
+
+    return min_distance
 
 
 with open('6.txt', 'r') as f:
@@ -61,8 +87,16 @@ with open('6.txt', 'r') as f:
     distance = center_coord[0] - corner_coord[0] + center_coord[1] - corner_coord[1]
 
     # Find diagonals from the 2 corners
-    diagonals = list()
-    for corner in list(angles.keys())[:2]:
-        diagonals.append(find_diagonal(corner))
+    # diagonals = list()
+    # for corner in list(angles.keys())[:2]:
+    #     diagonals.append(find_diagonal(corner))
+    #
+    # print('Part 1: ', diagonals[0].intersection(diagonals[1]))
 
-    print('Part 1: ', diagonals[0].intersection(diagonals[1]))
+    # Part 2:
+    distances = list()
+    for light_id in (1, 2, 3):
+        distances.append(find_distance(light_id))
+
+    print(distances)
+    # TODO find the possible coords list
