@@ -3,6 +3,7 @@
 # The code is written by me, I only took the distance idea
 
 # Part 2: still having the same reddit idea of getting shortest distances between 1 and 2026, 2 and 2026, and 3 and 2026
+# Can't solve. Give up for now.
 
 # And it's a tree! I love trees (not)
 def find_diagonal(corner):
@@ -34,12 +35,14 @@ def find_distance(light_id):
         connections = queue.pop(0)
         last_light = connections[-1]
 
-        if len(connections) - 1 >= min_distance:
+        if len(connections) >= min_distance:
             break
 
         for l_id in updated_lights[last_light]:
             if l_id == 2026:
-                min_distance = min(min_distance, len(connections) - 1)
+                print('Connections: ', connections)
+                min_distance = min(min_distance, len(connections))
+                continue
 
             if l_id not in visited:
                 queue.append(connections + [l_id])
@@ -82,9 +85,9 @@ with open('6.txt', 'r') as f:
             angles[k] = v
 
     # The Manhattan distance from the corner (0, 0) to the center (grid_size // 2 + 1) is
-    center_coord = (grid_size // 2, grid_size // 2)
-    corner_coord = (0, 0)
-    distance = center_coord[0] - corner_coord[0] + center_coord[1] - corner_coord[1]
+    # center_coord = (grid_size // 2, grid_size // 2)
+    # corner_coord = (0, 0)
+    # distance = center_coord[0] - corner_coord[0] + center_coord[1] - corner_coord[1]
 
     # Find diagonals from the 2 corners
     # diagonals = list()
@@ -97,6 +100,20 @@ with open('6.txt', 'r') as f:
     distances = list()
     for light_id in (1, 2, 3):
         distances.append(find_distance(light_id))
-
     print(distances)
-    # TODO find the possible coords list
+
+    # Draft
+    possible_coordinates = list()
+    light_coordinates = ((47, 30), (29, 59), (56, 35))
+    for k in range(len(distances)):
+        l_coord = light_coordinates[k]
+        distance = distances[k]
+        coords = set()
+        for i in range(distance):
+            for (dx, dy) in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+                # print(l_coord[0] + dx * i, l_coord[1] + dy * (distance - i))  # x, y
+                coords.add((l_coord[0] + dx * i, l_coord[1] + dy * (distance - i)))
+        # print(k, coords)
+        possible_coordinates.append(coords)
+
+    print(possible_coordinates[0] & possible_coordinates[1] & possible_coordinates[2])
