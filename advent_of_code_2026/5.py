@@ -1,3 +1,10 @@
+import time
+
+
+# Count time
+start_time = time.time()
+
+
 def press_button(button, current):
     # Oct
     if button == 'oct':
@@ -20,11 +27,9 @@ def press_button(button, current):
     return button if current == '0' else current + button
 
 
-with open('5.txt', 'r') as f:
-    buttons = [b[1:-1] for b in f.readline().strip().split()]
-    numbers_sum = 0
+def part_1():
     # I'm raging and doing highly inefficient stuff
-    numbers = set()  # Easy to gather numbers to a set
+    numbers = set()
 
     # Let's be inefficient and run 3 cycles
     for b in buttons:
@@ -43,3 +48,44 @@ with open('5.txt', 'r') as f:
     print('Part 1:', sum(list(numbers)))
 
 
+def part_2():
+    numbers = set()
+    # Hardcode. From the input, only this instruction will return something other than 0
+    queue = [('0', '9')]  # (current_number, next_instruction)
+    checked = set()
+
+    while queue:
+        instruction_set = queue.pop(0)
+
+        # Calculate the number for the current set of instructions
+        num = press_button(instruction_set[1], instruction_set[0])
+        checked.add(instruction_set)
+
+        if len(num) > 4:
+            continue
+
+        numbers.add(int(num))
+
+        # Expand instructions
+        for b in buttons:
+            # May also check num and if it 0, do not append things that would do nothing
+            if num == '0' and (b in ['oct', 'bksp'] or b.find('*') > -1 or b.find('/') > -1):
+                continue
+            # If we have no number to change, we don't need to check this button
+            if b.find('->') > -1 and not set(list(num)).intersection(b.split('->')[0]):
+                continue
+            if (num, b) in checked:
+                continue
+            queue.append((num, b))
+
+    print(sum(list(numbers)))
+
+
+with open('5.txt', 'r') as f:
+    buttons = [b[1:-1] for b in f.readline().strip().split()]
+
+    part_1()
+    part_2()
+
+    # 127 seconds for part 2 for personal input. At least it works :_)
+    print("--- %s seconds ---" % (time.time() - start_time))
