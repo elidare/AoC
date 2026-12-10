@@ -2,6 +2,8 @@ PATH = '.'
 CRYSTAL = '#'
 ROBOT = '@'
 SHELTER = 'S'
+# I see that a robot always start at position (1, 1) of a split.
+# Let's hardcode it.
 ROBOT_COORDS = (1, 1)
 
 
@@ -49,6 +51,15 @@ with open('10.txt', 'r') as f:
             regions.append(current_region)
             current_region = []
 
+    # Splitting the regions to single-shelter ones, e.g.
+    # one split is
+    # #######
+    # #@#...#
+    # #.#.#.#
+    # #...#.#
+    # #.#####
+    # #....S#
+    # #######
     for i in range(len(regions)):
         region = regions[i]
         offset = len(region[0]) // region_isolated_shelters_number[i]
@@ -58,8 +69,6 @@ with open('10.txt', 'r') as f:
             for k in range(len(region)):
                 line = region[k]
                 line_split = line[j * offset:(j + 1) * offset + 1]
-                # I see, that a robot always start at position (1, 1) of a split.
-                # Let's hardcode it.
                 # I want to replace a robot tile with a path, so it is easier to find a path
                 if k == ROBOT_COORDS[0]:
                     line_split = line_split[:ROBOT_COORDS[1]] + PATH + line_split[ROBOT_COORDS[1] + 1:]
@@ -75,3 +84,6 @@ with open('10.txt', 'r') as f:
         regions_multiply *= split_sum
 
     print('Part 1:', regions_multiply)
+
+    # For Part 2, might have not a coordinate path, but a DRLU commands, and every robot position at a moment
+    # If at least one robot can move, add this instruction to a queue. Also there is no visited, because they can move around
